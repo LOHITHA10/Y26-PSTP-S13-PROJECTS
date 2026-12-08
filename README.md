@@ -1,0 +1,98 @@
+🌫️ AirWatch: City AQI Monitor
+
+Breathe easy. Compute faster.
+
+AirWatch is a Java-based city air quality monitoring engine. It ingests pollutant readings from multiple monitoring stations, computes the Air Quality Index (AQI) using the standard CPCB (Central Pollution Control Board) categories, and answers analytical queries efficiently.
+
+Every feature is implemented twice, as a brute-force solution and an optimized one, and the two are compared on running time and memory as the data grows.
+
+Course: Data Structures and Algorithms – 1 (26SC1203E)
+University: K L Deemed to be University, Department of Computer Science and Engineering – 1
+Semester: 2026–27 Even Sem
+
+📌 Problem Statement
+
+Air pollution is a growing concern in Indian cities. Monitoring stations continuously generate large volumes of readings (PM2.5, PM10, NO₂, SO₂, CO, O₃). Processing this data slowly or inefficiently delays public alerts and analysis. AirWatch shows how choosing the right data structure and algorithm keeps such a system fast as the data volume grows.
+
+🎨 AQI Categories (CPCB)
+AQI Range	Category
+0 – 50	🟢 Good
+51 – 100	🟩 Satisfactory
+101 – 200	🟨 Moderate
+201 – 300	🟧 Poor
+301 – 400	🟥 Very Poor
+401 – 500	⬛ Severe
+✨ Features by Course Module
+Module	Topic	AirWatch Feature
+1	Complexity Analysis	Benchmark module comparing brute-force and optimized versions on different input sizes
+2	Recursion & Backtracking	Recursive aggregation of readings; backtracking for sensor-coverage / station selection; memoization
+3	Arrays, Strings & Patterns	Sliding window: moving average AQI. Prefix sums: range-average queries in O(1). Two pointers: station pairs by AQI gap. HashMap: category counts. Strings: log-line parsing
+4	Searching	Station lookup; first/last occurrence; lower bound for "first reading above a threshold"; binary search on the answer
+5	Sorting	Rank stations by AQI using merge sort, quick sort and counting sort; comparators for multi-key sorting; k-th most polluted station
+6	Linked Lists, Stacks, Queues, Deques	Reading history, alert queue, undo stack, monotonic stack, and sliding-window maximum AQI using a monotonic deque
+🗂️ Project Structure
+
+Adjust this to match your repository.
+
+AirWatch/
+├── src/
+│   ├── model/          # Reading, Station
+│   ├── data/           # Data generator / CSV loader
+│   ├── analysis/       # Sliding window, prefix sums, two pointers
+│   ├── search/         # Linear search, binary search and variants
+│   ├── sort/           # Merge sort, quick sort, counting sort
+│   ├── structures/     # Custom LinkedList, Stack, Queue, Deque
+│   ├── benchmark/      # Brute-force vs optimized timing
+│   └── Main.java       # Console menu
+├── data/               # Sample readings (CSV)
+└── README.md
+🚀 Getting Started
+Prerequisites
+JDK 17 or later
+Git
+Clone and run
+bash
+git clone <your-repository-url>
+cd AirWatch
+javac -d out $(find src -name "*.java")
+java -cp out Main
+
+On Windows PowerShell, compile with:
+
+powershell
+javac -d out (Get-ChildItem -Recurse -Filter *.java src).FullName
+
+Or open the folder in IntelliJ IDEA / VS Code and run Main.java.
+
+⏱️ Complexity Overview
+Task	Brute Force	Optimized
+Moving average over k readings	O(n·k)	O(n) sliding window
+Average between two timestamps	O(n) per query	O(1) per query with prefix sums
+Station pair with given AQI gap	O(n²)	O(n) two pointers on sorted data
+Find a station / reading	O(n) linear search	O(log n) binary search
+Sliding-window maximum AQI	O(n·k)	O(n) monotonic deque
+Rank stations by AQI	O(n²) elementary sorts	O(n log n) merge / quick sort, O(n + k) counting sort
+
+Measured timings for different input sizes are in the benchmark output.
+
+🧪 Testing
+
+Edge cases covered: empty data, a single reading, duplicate values, all-equal values and boundary AQI values (0, 50, 500).
+
+🔭 Future Scope
+Trees, heaps and hash tables for faster top-k queries (DSA-2)
+Graph-based pollution spread across city zones
+Live data feed from public air-quality APIs
+GUI dashboard with charts
+👥 Team
+Name	Roll Number
+Lohitha Vemuluri	2620080007
+Mounika Vaishnavi	2620030544
+
+Section: 13 Faculty: Rakesh K
+
+📚 References
+Michael T. Goodrich, Roberto Tamassia and Michael H. Goldwasser, Data Structures and Algorithms in Java, 6th Edition, Wiley
+Mark Allen Weiss, Data Structures and Algorithm Analysis in Java, 3rd Edition, Pearson
+Herbert Schildt, Java: The Complete Reference, 13th Edition, McGraw-Hill
+Central Pollution Control Board (CPCB), National Air Quality Index
