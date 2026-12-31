@@ -48,17 +48,20 @@ Air pollution is a growing concern in Indian cities. Monitoring stations continu
 
 ```
 AirWatch/
-├── src/                # All .java files
-│   ├── model/          # Reading, Station
-│   ├── data/           # Data generator / CSV loader
-│   ├── analysis/       # Sliding window, prefix sums, two pointers
-│   ├── search/         # Linear search, binary search and variants
-│   ├── sort/           # Merge sort, quick sort, counting sort
-│   ├── structures/     # Custom LinkedList, Stack, Queue, Deque
-│   ├── benchmark/      # Brute-force vs optimized timing
-│   └── Main.java       # Console menu
-├── bin/                # All compiled .class files
-├── doc/                # Project abstract (AirWatch_Abstract.docx)
+├── src/                       # All .java files
+│   ├── Main.java              # Console menu that ties all modules together
+│   ├── model/                 # Reading, Station, AqiCalculator (CPCB AQI)
+│   ├── data/                  # DataGenerator (stations + readings)
+│   ├── analysis/              # MovingAverage, PrefixSum, TwoPointers, CategoryCounter,
+│   │                          # LogParser, SlidingWindowMax, NextWorseAqi
+│   ├── search/                # BinarySearch (variants + search on the answer)
+│   ├── sort/                  # BubbleSort, MergeSort, QuickSort, CountingSort,
+│   │                          # StationRanking, IntervalMerger
+│   ├── structures/            # IntStack, IntDeque, CircularQueue, SinglyLinkedList, LinkedQueue
+│   ├── recursion/             # Recursion, CoverageSelector (backtracking)
+│   └── benchmark/             # Benchmark (brute vs optimized), SelfTest
+├── bin/                       # All compiled .class files
+├── doc/                       # Project abstract (AirWatch_Abstract.docx)
 └── README.md
 ```
 
@@ -117,6 +120,24 @@ javac -d bin (Get-ChildItem -Recurse -Filter *.java src).FullName
 | Rank stations by AQI | O(n²) elementary sorts | **O(n log n)** merge / quick sort, O(n + k) counting sort |
 
 Measured timings for different input sizes are in the benchmark output.
+
+---
+
+## 📊 Sample Benchmark Output
+
+Menu option **17** times each brute-force and optimized version (times in ms; they vary from machine to machine):
+
+```
+Feature                                n    Brute (ms) Optimized (ms)   Speed-up
+Moving average (k=500)            100000        17.823         0.793      22.5x
+Range average (2000 queries)      100000         5.102         0.565       9.0x
+Window maximum (k=500)            100000        38.206         2.340      16.3x
+Search (5000 lookups)             100000        45.771         0.344     133.0x
+Sort: bubble vs merge              20000       516.935         1.668     309.9x
+Sort: bubble vs counting           20000       525.060         0.077    6803.3x
+```
+
+Menu option **18** runs a self-test that checks every optimized algorithm against its brute-force version, including edge cases (empty input, one element, duplicates).
 
 ---
 
